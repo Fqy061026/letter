@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>给你的一封信</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            perspective: 1000px;
+        }
+
+        .envelope {
+            width: 320px;
+            height: 220px;
+            background: #fff;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-radius: 0 0 10px 10px;
+            transition: transform 0.6s ease;
+        }
+
+        .envelope.opened {
+            transform: translateY(-50px);
+        }
+
+        .envelope-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            clip-path: polygon(0 0, 50% 55%, 100% 0);
+            background: #f0f0f0;
+            z-index: 3;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .envelope.opened .envelope-top {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-front {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 0 0 10px 10px;
+            z-index: 2;
+        }
+
+        .heart-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            background: #e74c3c;
+            z-index: 4;
+            clip-path: path("M25,10 C25,10 10,0 10,15 C10,25 25,35 25,40 C25,35 40,25 40,15 C40,0 25,10 25,10 Z");
+            transition: opacity 0.3s ease;
+        }
+
+        .envelope.opened .heart-seal {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .letter {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            background: #fff9e6;
+            padding: 20px;
+            min-height: 200px;
+            z-index: 1;
+            transform: translateY(0);
+            transition: transform 0.6s ease 0.3s;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            line-height: 1.8;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .envelope.opened .letter {
+            transform: translateY(-180px);
+            z-index: 5;
+            min-height: 400px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        .letter-content {
+            text-indent: 2em;
+            margin-bottom: 15px;
+        }
+
+        .letter-footer {
+            text-align: right;
+            margin-top: 30px;
+            color: #666;
+        }
+
+        .hint {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        .envelope.opened + .hint {
+            display: none;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 400px) {
+            .envelope {
+                width: 280px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="envelope" id="envelope">
+            <div class="envelope-top"></div>
+            <div class="envelope-front"></div>
+            <div class="heart-seal"></div>
+            <div class="letter">
+                <div class="letter-header">亲爱的XX：</div>
+                
+                <div class="letter-content">
+                    你好！
+                </div>
+                
+                <div class="letter-content">
+                    这是我为你写的一封信，用这种特别的方式告诉你我的心意。
+                </div>
+                
+                <div class="letter-content">
+                    在这里写下你想说的话，可以是感谢、祝福、表白，或者只是简单的问候。
+                    每一个字都代表着我的心意，希望你能感受到。
+                </div>
+                
+                <div class="letter-content">
+                    你可以修改这段文字，添加你自己的内容。想写多长都可以，信纸会自动滚动。
+                </div>
+                
+                <div class="letter-footer">
+                    <p>爱你的XX</p>
+                    <p>2026年4月20日</p>
+                </div>
+            </div>
+        </div>
+        <div class="hint">点击信封打开信件 ✉️</div>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        
+        envelope.addEventListener('click', function() {
+            if (!this.classList.contains('opened')) {
+                this.classList.add('opened');
+            }
+        });
+    </script>
+</body>
+</html>
